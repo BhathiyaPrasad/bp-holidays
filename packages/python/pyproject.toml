@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sri-lanka-holidays"
+version = "1.0.0"
+description = "Sri Lanka mercantile holidays with Sinhala/Tamil/English names"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["sri-lanka", "holidays", "mercantile", "sinhala", "tamil"]
+dependencies = []
+
+[project.optional-dependencies]
+scrape = ["requests>=2.32", "pdfplumber>=0.11"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sri_lanka_holidays"]
