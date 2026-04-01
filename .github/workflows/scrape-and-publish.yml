@@ -1,0 +1,104 @@
+name: Scrape & Publish
+on:
+  schedule:
+    - cron: '0 8 1 10-12 *'   # Oct-Dec monthly (new calendar season)
+    - cron: '0 8 15 1 *'      # Mid-Jan fallback
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Year to scrape (defaults to next year)'
+        required: false
+        type: string
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install scraper dependencies
+        run: pip install requests pdfplumber
+
+      - name: Scrape holidays
+        run: |
+          YEAR="${{ github.event.inputs.year }}"
+          if [ -z "$YEAR" ]; then
+            # Default to next year if current month >= October, else current year
+            MONTH=$(date +%m)
+            if [ "$MONTH" -ge 10 ]; then
+              YEAR=$(date -d "+1 year" +%Y)
+            else
+              YEAR=$(date +%Y)
+            fi
+          fi
+          python scripts/scrape.py "$YEAR"
+
+      - name: Copy data to packages
+        run: |
+          cp data/*.json packages/python/src/sri_lanka_holidays/data/
+          cp data/*.json packages/node/data/
+
+      - name: Check for changes
+        id: diff
+        run: |
+          git diff --quiet data/ packages/ || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit data
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ packages/python/src/sri_lanka_holidays/data/ packages/node/data/
+          git commit -m "chore: update holiday data"
+          git push
+
+  publish-python:
+    needs: scrape
+    if: needs.scrape.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build tools
+        run: pip install hatch
+
+      - name: Build
+        run: cd packages/python && hatch build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/python/dist/
+          password: ${{ secrets.PYPI_API_TOKEN }}
+
+  publish-npm:
+    needs: scrape
+    if: needs.scrape.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Build and publish
+        run: cd packages/node && npm ci && npm run build && npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
