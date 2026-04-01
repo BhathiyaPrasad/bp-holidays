@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(pip install:*)",
+      "Bash(python scripts/scrape.py 2026)",
+      "Bash(python -c \"import pdfplumber; print\\(pdfplumber.__file__\\)\")",
+      "Bash(python -m pip install requests pdfplumber)",
+      "Bash(python -c \":*)",
+      "Bash(python scripts/scrape.py 2025)",
+      "Bash(python -m pip install -e \".[scrape]\")",
+      "Bash(python -m pip install --upgrade pip)",
+      "Bash(python -m pip install -e .)",
+      "Bash(python -m pip install pytest)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(npm install:*)",
+      "Bash(npx tsup:*)",
+      "Bash(npx vitest:*)"
+    ]
+  }
+}
