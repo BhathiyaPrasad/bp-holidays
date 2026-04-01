@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2026-01-15",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "tamil thai Pongal Day",
+      "si": "දෙමළ තෛපොංගල් දිනය",
+      "ta": "தமிழ் தைப்பொங்கல் நாள்"
+    }
+  },
+  {
+    "date": "2026-02-04",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Independence Day",
+      "si": "නිදහස් සැමරුම් දිනය",
+      "ta": "சுதந்திர தினம்"
+    }
+  },
+  {
+    "date": "2026-04-13",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Day Prior to Sinhala and tamil New Year Day",
+      "si": "සිංහල හා දෙමළ අලුත් අවුරුදු දිනට පෙර දිනය",
+      "ta": "சிங்கள, தமிழ் புத்தாண்டு தினத்துக்கு முந் நாள்"
+    }
+  },
+  {
+    "date": "2026-04-14",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Sinhala and tamil New Year Day",
+      "si": "සිංහල හා දෙමළ අලුත් අවුරුදු දිනය",
+      "ta": "சிங்கள, தமிழ் புத்தாண்டு தினம்"
+    }
+  },
+  {
+    "date": "2026-05-01",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "May Day (International Workers' Day)",
+      "si": "ලෝක කම්කරු දිනය",
+      "ta": "உலக தொழிலாளர் தினம்"
+    }
+  },
+  {
+    "date": "2026-05-02",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Day Following Vesak Full Moon Poya Day",
+      "si": "වෙසක් පුර පසළොස්වක පෝය දිනට පසු දිනය",
+      "ta": "வெசாக் முழு நோய்நாதி தினத்திற்கு அடுத்த தினம்"
+    }
+  },
+  {
+    "date": "2026-08-26",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Milad-Un-Nabi (Holy Prophet's Birthday)",
+      "si": "මීලාද්-උන්-නබි (නබි නායකතුමාගේ උපන් දිනය)",
+      "ta": "மீலாதுந் நபி (நபிகள் நாயகத்தின் பிறந்த தினம்)"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "type": [
+      "mercantile"
+    ],
+    "name": {
+      "en": "Christmas Day",
+      "si": "නත්තල් උත්සව දිනය",
+      "ta": "நத்தார் பண்டிகை தினம்"
+    }
+  }
+]
